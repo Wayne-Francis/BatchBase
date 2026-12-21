@@ -2,7 +2,9 @@
 
 BatchBase is my capstone project for Boot.dev. It is a simple, lightweight application aimed at solving one major problem I experienced during my time as a Product Scientist in the pharmaceutical industry: data wrangling across multiple systems to get a clear understanding of batch history.
 
-## The Problem
+## Motivation
+
+### The Problem
 
 A major problem I found working as a Product Scientist in the pharmaceutical industry was trying to efficiently and accurately gather all the data on a batch, or a number of batches, to perform an analysis or write a report.
 
@@ -10,21 +12,9 @@ Usually, all the data I needed was stored across multiple systems, each with dif
 
 This was a major part of my job, but it was mostly unseen. A significant amount of time could be spent gathering, organising and connecting the data before I could actually start doing the work that was visible, such as an analysis, presentation or report.
 
-## The Goal
+### The Goal
 
 The goal of BatchBase is to create a lightweight SQL database that is flexible and allows the data needed for an investigation to be queried and accessed in one place.
-
-## Planned Features
-
-The planned features for V1 are:
-
-* A relational SQL database containing mock pharmaceutical data
-* Multiple SQL queries for retrieving related batch information
-* A simple search function
-* Basic filtering
-* A very simple user interface
-* Basic data visualisation/plots
-* Relationships between batch, raw material, manufacturing and QC data
 
 ## Technology
 
@@ -35,7 +25,7 @@ BatchBase uses:
 * sqlc
 * Goose
 
-## Installation
+## Quick Start
 
 ### Prerequisites
 
@@ -46,8 +36,6 @@ BatchBase requires:
 * PostgreSQL
 
 ### 1. Clone the repository
-
-Clone the repository and move into the BatchBase directory:
 
 ```bash
 git clone https://github.com/Wayne_Francis/BatchBase.git
@@ -67,26 +55,11 @@ If PostgreSQL is not already installed, download and install PostgreSQL from the
 During installation:
 
 1. Install the PostgreSQL server and command-line tools.
-2. When prompted, create a password for the default PostgreSQL user, typically just:
-
-```text
-postgres
-```
-
+2. When prompted, create a password for the default PostgreSQL user, typically `postgres`.
 3. Remember the password you choose. It will be required when configuring BatchBase.
-4. Leave the PostgreSQL port as the default:
+4. Leave the PostgreSQL port as the default: `5432`.
 
-```text
-5432
-```
-
-### 4. Create the BatchBase Database
-
-BatchBase uses a PostgreSQL database called:
-
-```text
-batchbase
-```
+### 4. Create the BatchBase database
 
 Open the PostgreSQL command-line tool (`psql`) and connect using the PostgreSQL user:
 
@@ -142,7 +115,7 @@ The `current_user_name` field can be left empty initially. BatchBase will set th
 
 **Important:** The `.BatchBaseconfig.json` file contains local configuration and should not be shared.
 
-### 6. Install the Go Dependencies
+### 6. Install the Go dependencies
 
 From the BatchBase directory:
 
@@ -166,7 +139,7 @@ Check that Goose is installed:
 goose -version
 ```
 
-### 8. Run the Database Migrations
+### 8. Run the database migrations
 
 Move into the schema directory:
 
@@ -188,9 +161,21 @@ Then return to the BatchBase directory:
 cd ../..
 ```
 
-### 9. Run BatchBase
+### 9. Build and run BatchBase
 
-From the main BatchBase directory:
+Build the binary:
+
+```bash
+go build
+```
+
+Run the interactive dashboard:
+
+```bash
+./BatchBase
+```
+
+Alternatively, run directly from source:
 
 ```bash
 go run .
@@ -198,7 +183,15 @@ go run .
 
 Running BatchBase without a command launches the interactive dashboard.
 
-The dashboard provides access to:
+To populate the database with a complete set of mock data:
+
+```bash
+go run . seed
+```
+
+## Usage
+
+The interactive dashboard provides access to:
 
 * Users
 * Materials
@@ -207,11 +200,23 @@ The dashboard provides access to:
 * Batch History
 * Plots
 
-## Development Functions
+BatchBase can also be used from the command line for batch history and reporting:
+
+```bash
+go run . batchhistorysummary <batch-lot>
+go run . batchhistoryfull <batch-lot>
+go run . batchstatus <batch-lot>
+go run . materialhistory <material-lot>
+go run . plotassay
+go run . plotblend
+go run . plotemitteddose
+```
+
+### Development Functions
 
 BatchBase contains several development functions used for testing and populating the database. These functions are not included in the dashboard but can be run from the command line at any time.
 
-### Seed
+#### Seed
 
 The seed function can be run with:
 
@@ -225,7 +230,7 @@ See the BatchBase Word document for information on the mock drug. It is not base
 
 This includes:
 
-* Users — a user is need to fill the `created_by` field, so `seed_user` is created, a new user can be created in the dashboard.
+* Users — a user is needed to fill the `created_by` field, so `seed_user` is created; a new user can be created in the dashboard.
 * Materials and material lots
 * In-process batches
 * Blends
@@ -238,7 +243,7 @@ This includes:
 
 The seed data is designed to demonstrate the relationships between materials, manufacturing stages and QC data.
 
-### Reset Functions
+#### Reset Functions
 
 Individual reset functions are also available for development and testing.
 
@@ -257,6 +262,25 @@ go run . resetipcqcresults
 go run . resetqcreleaseresults
 go run . resetspecs
 ```
+
+## 🤝 Contributing
+
+### Clone the repo
+
+```bash
+git clone https://github.com/Wayne_Francis/BatchBase.git
+cd BatchBase
+```
+
+### Build the compiled binary
+
+```bash
+go build
+```
+
+### Submit a pull request
+
+If you'd like to contribute, please fork the repository and open a pull request to the `main` branch.
 
 ## Project Status
 
