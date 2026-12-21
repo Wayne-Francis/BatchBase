@@ -38,7 +38,7 @@ BatchBase requires:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Wayne_Francis/BatchBase.git
+git clone https://github.com/Wayne-Francis/BatchBase.git
 cd BatchBase
 ```
 
@@ -268,7 +268,7 @@ go run . resetspecs
 ### Clone the repo
 
 ```bash
-git clone https://github.com/Wayne_Francis/BatchBase.git
+git clone https://github.com/Wayne-Francis/BatchBase.git
 cd BatchBase
 ```
 
